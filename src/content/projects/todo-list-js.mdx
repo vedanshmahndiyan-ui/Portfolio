@@ -1,0 +1,59 @@
+---
+slug: "todo-list-js"
+title: "To-Do List App (JS)"
+summary: "A browser-based rebuild of my To-Do List app using HTML, CSS, and JavaScript."
+date: "2026-10"
+featured: true
+status: "prototype"
+domains: ["web"]
+languages: ["HTML", "CSS", "JavaScript"]
+technologies: ["Vanilla JS"]
+links:
+  github: "https://github.com/vedanshmahndiyan-ui/my_repository/tree/main/to-do%20list%5Bjs%5D"
+metricsOrHighlights:
+  - "Rebuilt the Python To-Do concept for the browser to compare logic and UI handling"
+  - "Combines HTML structure, CSS styling, and JavaScript DOM updates"
+---
+
+## Why Rebuild It in JavaScript?
+
+After building a [To-Do List app in Python](/projects/todo-list-python), I rebuilt the same idea using HTML, CSS, and JavaScript. Seeing the same problem in two environments made the differences between a terminal loop and an event-driven browser UI click much faster.
+
+## Browser State & UI Flow
+
+```mermaid
+flowchart LR
+    A["User Types Task"] --> B["Click / Submit Event"]
+    B --> C["Update Task Array"]
+    C --> D["Re-render List in DOM"]
+    D --> E["User Toggles or Deletes"]
+    E --> C
+```
+
+## Key Implementation Idea
+
+Instead of printing numbered lines in a loop, browser JavaScript reacts to events and updates the DOM:
+
+```javascript
+function createTaskItem(label, onDelete) {
+  const item = document.createElement("li");
+  item.textContent = label;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Remove";
+  button.addEventListener("click", onDelete);
+
+  item.append(button);
+  return item;
+}
+```
+
+## What I Learned
+
+- Python CLI apps wait sequentially for input, whereas web UIs respond to events at any time.
+- Styling and layout (CSS) are just as important as the underlying task logic when users click through an app.
+
+## Related Note
+
+- Read my comparison notes in **Rebuilding My To-Do List App: Python vs. JavaScript** inside the [Learning Lab](/interests).

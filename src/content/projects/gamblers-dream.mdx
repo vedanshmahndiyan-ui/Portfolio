@@ -1,0 +1,63 @@
+---
+slug: "gamblers-dream"
+title: "The Gambler's Dream"
+summary: "A Python CLI slot-machine simulation about the ups and downs of gambling. Built purely for fun and coding practice—not intended to promote gambling or offend anyone."
+date: "2025-09"
+featured: true
+status: "prototype"
+domains: ["cli"]
+languages: ["Python"]
+technologies: ["Python standard library"]
+links:
+  github: "https://github.com/vedanshmahndiyan-ui/my_repository/blob/main/slot_machine_days.py"
+metricsOrHighlights:
+  - "Interactive command-line loop written in Python"
+  - "Built strictly as a programming simulation and learning exercise"
+---
+
+## Problem & Goal
+
+I wanted to practice control flow, state tracking, and randomness in Python by building something more engaging than isolated syntax drills. **The Gambler's Dream** is a text-based slot-machine simulation inspired by the ups and downs of daily gambling—built purely for fun and coding practice.
+
+> **Note:** This project is a lighthearted coding exercise. It is not intended to promote gambling or hurt anyone's feelings or sentiments.
+
+## Program Flow
+
+```mermaid
+flowchart TD
+    A["Start Simulation"] --> B["Show Current Balance / Status"]
+    B --> C["Prompt Player Action"]
+    C --> D["Run Randomized Spin Logic"]
+    D --> E["Update Balance & Round Outcome"]
+    E --> F{"Keep Playing?"}
+    F -- "Yes" --> B
+    F -- "No / Done" --> G["Exit & Print Summary"]
+```
+
+## Key Implementation Idea
+
+Splitting game rules into clear steps (input handling, random outcome generation, and state updates) keeps a terminal script readable even as rounds progress:
+
+```python
+import random
+
+SYMBOLS = ["A", "B", "C", "D"]
+
+def spin_reels(count: int = 3) -> list[str]:
+    return [random.choice(SYMBOLS) for _ in range(count)]
+
+if __name__ == "__main__":
+    result = spin_reels()
+    print(" | ".join(result))
+```
+
+## What I Learned
+
+- Structuring a loop so state resets and exit conditions stay predictable.
+- Handling user input cleanly in a command-line interface.
+- Using Python's standard library to simulate probabilistic outcomes.
+
+## Next Steps
+
+- Replace this illustrative snippet with exact notes and edge cases directly from `slot_machine_days.py`.
+- Add input validation highlights and sample terminal output.

@@ -1,0 +1,36 @@
+---
+slug: "todo-list-python-vs-js"
+title: "Rebuilding My To-Do List App: Python vs. JavaScript"
+topic: "coding"
+date: "2026-10"
+summary: "What changed when I rebuilt the same To-Do app from Python into HTML, CSS, and JavaScript."
+tags: ["python", "javascript", "web"]
+---
+
+Rebuilding a small project you already understand is one of the fastest ways to learn a second environment. When I took my **To-Do List** idea from Python into the browser with HTML, CSS, and JavaScript, the core data stayed simple—but how the user interacts with it changed completely.
+
+## Side-by-Side Comparison
+
+| Aspect            | Python Version                  | HTML / CSS / JS Version                       |
+| :---------------- | :------------------------------ | :-------------------------------------------- |
+| **Input Model**   | Sequential prompts in a loop    | Event listeners (`click`, `submit`, keyboard) |
+| **Output / UI**   | Printed text lines              | HTML elements styled with CSS                 |
+| **State Changes** | Mutate list, print updated menu | Update array/DOM in response to events        |
+| **Biggest Focus** | Core logic & program flow       | Connecting UI layout with JavaScript logic    |
+
+## Control Flow Difference
+
+```mermaid
+flowchart LR
+    subgraph PY["Python (Sequential Loop)"]
+        P1["Prompt User"] --> P2["Run Action"] --> P3["Print List"] --> P1
+    end
+    subgraph JS["Browser JS (Event-Driven)"]
+        J1["Render Page"] --> J2["Wait for Event"]
+        J2 --> J3["Handle Click / Submit"] --> J4["Update DOM"] --> J2
+    end
+```
+
+## Main Takeaway
+
+Once the problem itself (add, view, remove tasks) is already solved mentally, you can spend all your energy learning how the new runtime handles **input**, **state**, and **rendering**.

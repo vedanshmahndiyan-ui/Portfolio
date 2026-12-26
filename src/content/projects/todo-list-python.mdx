@@ -1,0 +1,58 @@
+---
+slug: "todo-list-python"
+title: "To-Do List App (Python)"
+summary: "A task manager app built to improve my Python skills."
+date: "2026-07"
+featured: false
+status: "prototype"
+domains: ["cli"]
+languages: ["Python"]
+technologies: ["Python standard library"]
+links:
+  github: "https://github.com/vedanshmahndiyan-ui/my_repository/tree/main/to-do_list_app"
+metricsOrHighlights:
+  - "Focused on core CRUD-style task handling in Python"
+  - "Later rebuilt in HTML, CSS, and JavaScript to compare approaches"
+---
+
+## App Goal
+
+Building a To-Do List app is a classic way to practice managing collections of data. I built this Python version to strengthen my comfort with lists, loops, functions, and program flow.
+
+## Task Flow
+
+```mermaid
+flowchart TD
+    A["Main Menu"] --> B["Add Task"]
+    A --> C["View Tasks"]
+    A --> D["Update / Remove Task"]
+    B --> E["In-Memory Task List"]
+    C --> E
+    D --> E
+    E --> A
+```
+
+## Core Concept
+
+Keeping each operation (add, list, delete) in its own function makes the main loop easier to follow:
+
+```python
+def add_task(tasks: list[str], title: str) -> None:
+    cleaned = title.strip()
+    if cleaned:
+        tasks.append(cleaned)
+
+def list_tasks(tasks: list[str]) -> None:
+    for idx, task in enumerate(tasks, start=1):
+        print(f"{idx}. {task}")
+```
+
+## What I Learned
+
+- Breaking one program into focused helper functions instead of one long script.
+- Thinking about edge cases like empty inputs or invalid task indices.
+
+## Next Steps
+
+- Compare this version directly with the browser rebuild in [To-Do List App (JS)](/projects/todo-list-js).
+- Read the side-by-side reflection in [Learning Lab](/interests).

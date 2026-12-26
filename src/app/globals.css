@@ -67,6 +67,51 @@ body {
   background-size: 32px 32px;
 }
 
+/* Shiki / rehype-pretty-code dual-theme tokens */
+figure[data-rehype-pretty-code-figure] {
+  margin: 1.5rem 0;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--bp-border);
+  background-color: var(--bp-surface);
+}
+
+figure[data-rehype-pretty-code-figure] pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  background-color: transparent !important;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+code[data-theme*=" "],
+code[data-theme*=" "] span {
+  color: var(--shiki-light);
+}
+
+.dark code[data-theme*=" "],
+.dark code[data-theme*=" "] span {
+  color: var(--shiki-dark);
+}
+
+.prose-blueprint {
+  --tw-prose-body: var(--bp-ink-muted);
+  --tw-prose-headings: var(--bp-ink);
+  --tw-prose-lead: var(--bp-ink-muted);
+  --tw-prose-links: var(--bp-accent);
+  --tw-prose-bold: var(--bp-ink);
+  --tw-prose-counters: var(--bp-ink-muted);
+  --tw-prose-bullets: var(--bp-accent);
+  --tw-prose-hr: var(--bp-border);
+  --tw-prose-quotes: var(--bp-ink);
+  --tw-prose-quote-borders: var(--bp-accent);
+  --tw-prose-code: var(--bp-ink);
+  --tw-prose-th-borders: var(--bp-border-strong);
+  --tw-prose-td-borders: var(--bp-border);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

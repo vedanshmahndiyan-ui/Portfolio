@@ -40,10 +40,10 @@ This plan breaks the implementation into **6 structured phases**, designed so th
 ## Phase 2: Content Engine & Schema Validation
 **Goal:** Build the MDX content pipeline so adding new projects/notes is effortless.
 
-- [ ] Define `ProjectMeta` and `LabNote` schemas using `zod` in `src/lib/content.ts`.
-- [ ] Configure MDX rendering with syntax highlighting (Python, TypeScript, Swift/Kotlin, C++) and Mermaid diagram support for System Design & Electronics block diagrams.
-- [ ] Add build-time validation so missing required frontmatter fields or broken slug formats fail loudly.
-- [ ] Create 2–3 starter template MDX files (e.g., 1 AI/ML Python project, 1 Electronics build, 1 Web/Android project) using verified content from Phase 0.
+- [x] Define `ProjectMeta` and `LabNote` schemas using `zod` in `src/lib/content.ts`.
+- [x] Configure MDX rendering with syntax highlighting (Python, TypeScript, Swift/Kotlin, C++) and Mermaid diagram support for System Design & Electronics block diagrams.
+- [x] Add build-time validation so missing required frontmatter fields or broken slug formats fail loudly.
+- [x] Create starter MDX files using the verified Phase 0 projects (4 projects + 1 starter Learning Lab note).
 
 **Exit Criteria:** MDX files load cleanly at build time with validated metadata, syntax-highlighted code blocks, and rendered diagrams.
 

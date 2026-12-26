@@ -1,0 +1,52 @@
+---
+slug: "the-time-waste-project"
+title: "The Time Waste Project"
+summary: "A small web app built to test and practice my HTML and JavaScript skills."
+date: "2026-10"
+featured: true
+status: "prototype"
+domains: ["web"]
+languages: ["HTML", "JavaScript"]
+technologies: ["Vanilla JS"]
+links:
+  github: "https://github.com/vedanshmahndiyan-ui/my_repository/tree/main/The%20Time%20waste%20Project"
+metricsOrHighlights:
+  - "Hands-on sandbox for testing HTML structure and JavaScript interactivity"
+  - "Runs directly in the browser with no backend required"
+---
+
+## App Goal
+
+I built **The Time Waste Project** as a playground to check how well I could combine HTML markup with JavaScript behavior inside a real browser page.
+
+## Page Flow & Logic
+
+```mermaid
+flowchart LR
+    A["Load HTML Page"] --> B["Attach JS Event Listeners"]
+    B --> C["User Interacts in Browser"]
+    C --> D["Update DOM State"]
+    D --> C
+```
+
+## Key Implementation Notes
+
+In a vanilla browser app, keeping DOM lookups and event handlers organized prevents small interactive scripts from getting messy:
+
+```javascript
+document.addEventListener("DOMContentLoaded", () => {
+  const statusEl = document.querySelector("[data-status]");
+  if (statusEl) {
+    statusEl.textContent = "Ready to experiment.";
+  }
+});
+```
+
+## Challenges & Learnings
+
+- Connecting HTML elements reliably with JavaScript selectors and event listeners.
+- Seeing immediately in the browser how small script changes affect layout and interaction.
+
+## Next Steps
+
+- Add scrubbed screenshots to `public/images/projects/` and expand this case study with specific features from the repo.
