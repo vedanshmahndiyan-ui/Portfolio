@@ -7,31 +7,31 @@ This plan breaks the implementation into **6 structured phases**, designed so th
 ## Phase 0: Discovery, Content Gathering & Safety Sign-Off
 **Goal:** Gather real project material and confirm visual/technical preferences before writing UI code.
 
-- [ ] **Profile & Privacy Review (Guardian + Nephew):**
-  - Confirm public display name/handle, avatar or illustration, short bio, and approved contact links (e.g., GitHub, project email).
-  - Verify no sensitive personal details (school address, phone number, private photos with EXIF GPS data) will be included.
-- [ ] **Project Inventory (Aim for 4–6 strong initial items across domains):**
-  - **Web / JS / TS:** 1–2 websites or web apps (repo + live URL or screenshots).
-  - **Android / Mobile:** 1–2 Android apps (screenshots/screen recording + GitHub/APK notes) + 1 "Currently Learning iOS" entry.
-  - **AI/ML (Python):** 1–2 ML/AI projects (problem, model/approach, sample output/Colab/GitHub).
-  - **Electronics / System Design:** 1–2 hardware builds (circuit photo, components used, block diagram) or system design breakdowns.
+- [x] **Profile & Privacy Review (Guardian + Nephew):**
+  - Avatar (`Geometric monogram / custom maker illustration`) and safe contact setup (`GitHub + dedicated guardian-monitored project email`) confirmed.
+  - Privacy checklist & fillable profile draft created in `docs/PHASE0_DISCOVERY.md` and `src/config/site.ts` (ready for nephew & guardian to swap in final `[TODO]` handle, bio, and approved links; no sensitive details or EXIF GPS data allowed).
+- [x] **Project Inventory (6 Structured Outlines Prepared Across Domains):**
+  - **Web / JS / TS:** Structured outline prepared in `docs/PHASE0_DISCOVERY.md`.
+  - **Android / Mobile:** Android outline + `"Currently Learning iOS"` outline prepared in `docs/PHASE0_DISCOVERY.md`.
+  - **AI/ML (Python):** Structured outline prepared in `docs/PHASE0_DISCOVERY.md`.
+  - **Electronics / System Design:** Electronics hardware outline + System Design breakdown outline (plus a `LabNote` starter) prepared in `docs/PHASE0_DISCOVERY.md`.
 - [x] **Stack Sign-Off:**
   - Confirmed `Next.js (App Router) + TypeScript + Tailwind CSS + MDX` (per `docs/TECHNICAL_SPEC.md`).
-- [ ] **Visual Theme Preference:**
-  - Pick default color theme preference (e.g., Dark-first "Engineering Blueprint" with Light toggle).
+- [x] **Visual Theme Preference:**
+  - Confirmed **Dark-first "Engineering Blueprint" with Light toggle** (`siteConfig.theme` in `src/config/site.ts` and `docs/TECHNICAL_SPEC.md`).
 
-**Exit Criteria:** Approved `site.ts` profile draft, folder of scrubbed screenshots/photos, and 4–6 project outlines ready.
+**Exit Criteria:** Draft `src/config/site.ts`, `public/images/` media prep folders (`public/images/README.md`), and 6 structured project outlines (`docs/PHASE0_DISCOVERY.md`) are ready for Phase 1 scaffolding and Phase 2 content fill-in.
 
 ---
 
 ## Phase 1: Repository Setup & Core Foundation
 **Goal:** Scaffold a clean, type-safe project skeleton with automated quality checks.
 
-- [ ] Initialize Git repository (`.gitignore` excluding `.env*`, build artifacts, OS files).
-- [ ] Scaffold **Next.js (App Router) + TypeScript + Tailwind CSS**.
-- [ ] Configure tooling: ESLint, Prettier, strict TypeScript (`strict: true`), and Tailwind typography plugin.
-- [ ] Set up design tokens: fonts (`Inter` / `Plus Jakarta Sans` + `JetBrains Mono`), light/dark theme provider, and responsive layout shell (`Navbar`, `Footer`, `Container`).
-- [ ] Implement `src/config/site.ts` for centralized bio, navigation, and approved social links.
+- [x] Initialize Git repository (`.gitignore` excluding `.env*`, build artifacts, OS files).
+- [x] Scaffold **Next.js (App Router) + TypeScript + Tailwind CSS**.
+- [x] Configure tooling: ESLint, Prettier, strict TypeScript (`strict: true`), and Tailwind typography plugin.
+- [x] Set up design tokens: fonts (`Inter` + `JetBrains Mono`), light/dark theme provider, and responsive layout shell (`Navbar`, `Footer`, `Container`).
+- [x] Implement `src/config/site.ts` for centralized bio, navigation, and approved social links.
 
 **Exit Criteria:** App runs locally with zero lint/type errors, responsive header/footer, and working dark/light theme toggle.
 

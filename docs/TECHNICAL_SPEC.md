@@ -1,6 +1,6 @@
 # Technical Specification — Portfolio Website
 
-> **Status:** Approved Architecture (Ready for Phase 1 scaffolding; content & visual theme details tracked in `docs/PROJECT_PLAN.md`).
+> **Status:** Phase 0 Decisions Locked (Dark-first "Engineering Blueprint" theme, geometric monogram avatar, GitHub + guardian-monitored project email; ready for Phase 1 scaffolding).
 
 ---
 
@@ -30,7 +30,7 @@ Because browsers only execute JS/WASM natively:
 | Route | Purpose |
 | :--- | :--- |
 | `/` | **Home:** Short hero intro, core focus areas (Electronics, AI/ML, System Design, Web & Mobile), 3–4 featured projects, and current learning highlights. |
-| `/projects` | **Projects Index:** Filterable/searchable grid by **Domain** (`Web`, `Android`, `iOS`, `AI/ML`, `Electronics`, `System Design`), **Language** (`Python`, `TypeScript`, `JavaScript`, `Swift/Kotlin`, `C/C++`), and **Status** (`Shipped`, `Prototype`, `Learning`). |
+| `/projects` | **Projects Index:** Filterable/searchable grid by **Domain** (`Web`, `CLI`, `Android`, `iOS`, `AI/ML`, `Electronics`, `System Design`), **Language** (`Python`, `TypeScript`, `JavaScript`, `HTML/CSS`, `Swift/Kotlin`, `C/C++`), and **Status** (`Shipped`, `Prototype`, `In Progress`, `Learning`). |
 | `/projects/[slug]` | **Project Case Study:** Problem statement, system architecture/circuit diagram, tech stack, key challenges, outcomes/learnings, media gallery, and external links (GitHub, Live Demo, Video). |
 | `/interests` (or `/lab`) | **Interests & Learning Lab:** Dedicated view for System Design notes, Electronics experiments, AI/ML explorations, and his active **iOS Learning Log**. |
 | `/about` | **About & Skills:** Narrative bio (10th-standard builder in India), grouped skills & tools (without inflated percentage bars), and safe contact options. |
@@ -45,6 +45,7 @@ All content lives under `src/content/` (or `content/`) and is validated at build
 ```ts
 export type Domain =
   | "web"
+  | "cli"
   | "android"
   | "ios"
   | "ai-ml"
@@ -109,7 +110,8 @@ portfolio/
 
 ## 5. UI/UX & Engineering Quality Standards
 
-- **Design Aesthetic:** Clean, modern "Maker / Systems Engineer" theme—crisp typography (e.g., `Inter` or `Plus Jakarta Sans` + `JetBrains Mono` for code/tags), high-contrast dark & light mode, subtle grid/blueprint accents nodding to Electronics & System Design without clutter.
+- **Design Aesthetic:** Clean, modern "Maker / Systems Engineer" theme—**dark-first "Engineering Blueprint"** palette with a user-accessible **light mode toggle**, crisp typography (`Inter` or `Plus Jakarta Sans` + `JetBrains Mono` for code/tags), and subtle grid/blueprint accents nodding to Electronics & System Design without clutter.
+- **Avatar / Identity Visual:** Geometric monogram or custom maker illustration (no unvetted personal portrait photos).
 - **Honest Skill Representation:** Group skills by category (`Languages`, `Web & Mobile`, `AI/ML`, `Hardware & Electronics`, `Concepts`) and label proficiency honestly (`Core`, `Building With`, `Learning`) instead of arbitrary `%` bars.
 - **Performance Targets:**
   - Lighthouse Performance, Accessibility, Best Practices, and SEO >= 95.
@@ -117,5 +119,5 @@ portfolio/
 - **Accessibility:** Semantic landmarks (`main`, `nav`, `article`), keyboard-operable filters, visible focus rings, `alt` text for all hardware/app visuals, and `prefers-reduced-motion` support.
 - **Privacy & Security (Minor Protection):**
   - No personal phone numbers, home/school addresses, or sensitive metadata in HTML, EXIF image tags (strip photo EXIF before committing!), or Git history.
-  - Use a dedicated public project email or spam-protected contact form (e.g., Formspree/Web3Forms with Turnstile or guardian-monitored email) rather than raw personal info.
+  - Use a dedicated guardian-monitored public project email and GitHub profile (no raw personal email, phone number, or home/school info).
   - Strictly validate external URLs and avoid unsafe HTML injection in MDX rendering.
