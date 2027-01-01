@@ -101,7 +101,7 @@ This plan breaks the implementation into **6 structured phases**, designed so th
 
 - [ ] Connect GitHub repo to **Vercel** or **Cloudflare Pages** (Free Tier) and configure optional custom domain (HTTPS automatic).
 - [ ] Add a privacy-friendly, cookie-less analytics tool (e.g., Vercel Web Analytics or Cloudflare Web Analytics) if desired.
-- [ ] Write a short `README.md` / **"How to Add a New Project in 5 Minutes"** guide for your nephew (copy template MDX -> add image -> push to GitHub -> auto-deploy).
+- [x] Write a short `README.md` / **"How to Add a New Project in 5 Minutes"** guide for your nephew (copy template MDX -> add image -> push to GitHub -> auto-deploy).
 - [ ] Post-launch review with your nephew and guardian; gather feedback and iterate on Phase 2+ enhancements (e.g., live browser Python/ML demo via Pyodide or Hugging Face embed).
 
 **Exit Criteria:** Live public URL shared with family/friends/community, with automatic deploys on `git push`.
