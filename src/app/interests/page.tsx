@@ -14,6 +14,13 @@ export const metadata: Metadata = {
     title: "Learning Lab",
     description: "Notes, experiments, and upcoming learning tracks.",
     url: "/interests",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Learning Lab",
+    description: "Notes, experiments, and upcoming learning tracks.",
+    images: ["/opengraph-image"],
   },
 };
 

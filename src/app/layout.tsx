@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 import type { CommandItem } from "@/components/CommandPalette";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { THEME_STORAGE_KEY, ThemeProvider } from "@/components/ThemeProvider";
-import { siteConfig } from "@/config/site";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { THEME_STORAGE_KEY, siteConfig } from "@/config/site";
 import {
   DOMAIN_LABELS,
   getAllLabNotes,

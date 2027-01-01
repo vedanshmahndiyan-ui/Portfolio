@@ -7,9 +7,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { siteConfig, type ThemeMode } from "@/config/site";
-
-export const THEME_STORAGE_KEY = "portfolio-theme";
+import { THEME_STORAGE_KEY, siteConfig, type ThemeMode } from "@/config/site";
 
 interface ThemeContextValue {
   theme: ThemeMode;

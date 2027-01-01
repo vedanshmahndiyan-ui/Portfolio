@@ -186,11 +186,10 @@ export function CommandPalette({ items }: CommandPaletteProps) {
       <button
         type="button"
         onClick={openPalette}
-        aria-label="Open quick search (Command K)"
         className="border-border bg-surface text-ink-muted hover:border-border-strong hover:text-ink focus-visible:ring-accent inline-flex h-9 items-center gap-2 rounded-lg border px-2.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none sm:px-3"
       >
         <Search className="h-3.5 w-3.5" aria-hidden="true" />
-        <span className="hidden sm:inline">Search</span>
+        <span className="sr-only sm:not-sr-only">Search</span>
         <kbd className="border-border bg-canvas text-ink-muted hidden rounded border px-1.5 py-0.5 font-mono text-[10px] sm:inline">
           ⌘K
         </kbd>

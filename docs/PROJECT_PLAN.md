@@ -87,10 +87,10 @@ This plan breaks the implementation into **6 structured phases**, designed so th
 ## Phase 5: Quality Assurance, Accessibility & Performance Audit
 **Goal:** Verify reliability across devices and slow mobile connections.
 
-- [ ] **Responsive & Cross-Browser Testing:** Test mobile viewports (360px–430px), tablet, and desktop in Chrome/Firefox/Safari.
-- [ ] **Accessibility Audit:** Verify keyboard navigation, focus states, heading hierarchy, color contrast (WCAG AA), and `alt` text on every image/diagram.
-- [ ] **Performance Audit:** Run Lighthouse checks targeting >= 95 across Performance, Accessibility, Best Practices, and SEO.
-- [ ] **Privacy & Link Audit:** Confirm zero sensitive personal info in DOM/source/metadata and verify all external GitHub/demo links resolve without 404s.
+- [x] **Responsive & Cross-Browser Testing:** Tested 24 viewport/route combos (`360×740`, `430×932`, `768×1024`, `1280×800`) in headless Chrome with **0 horizontal overflow issues**. *(Manual spot-check in Firefox/Safari & real phone recommended post-deploy.)*
+- [x] **Accessibility Audit:** Verified heading hierarchy, focus states, WCAG AA contrast (all 20 dark/light pairs >= `5.32:1`), ARIA roles/labels, and `alt` text. Lighthouse Accessibility = **100** across all 6 audited routes.
+- [x] **Performance Audit:** Ran Lighthouse across all 6 routes (plus desktop presets). Achieved **A11y=100, BP=100, SEO=100, CLS=0** on every route; desktop `/` **Perf=99** (`FCP/LCP=0.3s`, `TBT=110ms`). Deferred Mermaid rendering (`IntersectionObserver` + `requestIdleCallback`), dropping mobile `/interests` TBT from `2,940ms` to `1,120ms`. *(Simulated mobile Perf `72–78` in low-CPU container `benchmarkIndex=390`; re-run PageSpeed Insights against the live Phase 6 URL and consider build-time Mermaid SVGs if mobile TBT needs further reduction.)*
+- [x] **Privacy & Link Audit:** Confirmed zero phone numbers, addresses, or secrets in `src/`/`public/` (only guardian-monitored `vedcode0@gmail.com`) and verified all 5 external GitHub links return `HTTP 200`. *(Guardian `[TODO]` comment for full name vs. handle remains in `src/config/site.ts`.)*
 
 **Exit Criteria:** Clean production build (`npm run build`), all Lighthouse targets met, and zero broken links.
 

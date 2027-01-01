@@ -24,7 +24,6 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
     <button
       type="button"
       onClick={handleCopy}
-      aria-label="Copy project email address"
       className="border-border bg-canvas text-ink-muted hover:border-border-strong hover:text-accent focus-visible:ring-accent inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
     >
       {copied ? (

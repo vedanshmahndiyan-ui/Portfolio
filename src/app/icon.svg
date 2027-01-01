@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#0a111f" />
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="#0f192b" stroke="#324b73" stroke-width="2" />
+  <path d="M4 16 V4 H16" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="square" />
+  <path d="M60 48 V60 H48" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="square" />
+  <text
+    x="32"
+    y="40"
+    text-anchor="middle"
+    font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+    font-size="24"
+    font-weight="700"
+    letter-spacing="1"
+    fill="#38bdf8"
+  >VS</text>
+</svg>

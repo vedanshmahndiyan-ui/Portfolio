@@ -15,6 +15,13 @@ export const metadata: Metadata = {
     title: `About | ${siteConfig.name}`,
     description: siteConfig.description,
     url: "/about",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `About | ${siteConfig.name}`,
+    description: siteConfig.description,
+    images: ["/opengraph-image"],
   },
 };
 

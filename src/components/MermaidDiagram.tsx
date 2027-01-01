@@ -11,12 +11,39 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
   const { theme } = useTheme();
   const rawId = useId();
   const diagramId = `mermaid-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const figureRef = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [shouldRender, setShouldRender] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [rendered, setRendered] = useState(false);
 
   useEffect(() => {
+    if (shouldRender) return;
+    const node = figureRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setShouldRender(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          setShouldRender(true);
+        }
+      },
+      { rootMargin: "200px" },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [shouldRender]);
+
+  useEffect(() => {
+    if (!shouldRender) return;
     let cancelled = false;
+    let idleHandle: number | null = null;
+    let timeoutHandle: ReturnType<typeof setTimeout> | null = null;
 
     async function renderChart() {
       try {
@@ -53,6 +80,19 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
 
         if (!cancelled && containerRef.current) {
           containerRef.current.innerHTML = svg;
+          const svgEl = containerRef.current.querySelector("svg");
+          if (svgEl) {
+            if (!svgEl.getAttribute("role")) {
+              svgEl.setAttribute("role", "img");
+            }
+            if (
+              !svgEl.getAttribute("aria-label") &&
+              !svgEl.getAttribute("aria-labelledby") &&
+              !svgEl.querySelector("title")
+            ) {
+              svgEl.setAttribute("aria-label", "Architecture or flow diagram");
+            }
+          }
           setErrorMessage(null);
           setRendered(true);
         }
@@ -66,12 +106,32 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
       }
     }
 
-    renderChart();
+    if (typeof window.requestIdleCallback === "function") {
+      idleHandle = window.requestIdleCallback(
+        () => {
+          void renderChart();
+        },
+        { timeout: 1200 },
+      );
+    } else {
+      timeoutHandle = setTimeout(() => {
+        void renderChart();
+      }, 100);
+    }
 
     return () => {
       cancelled = true;
+      if (
+        idleHandle !== null &&
+        typeof window.cancelIdleCallback === "function"
+      ) {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (timeoutHandle !== null) {
+        clearTimeout(timeoutHandle);
+      }
     };
-  }, [chart, theme, diagramId]);
+  }, [shouldRender, chart, theme, diagramId]);
 
   if (errorMessage) {
     return (
@@ -87,10 +147,12 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
   }
 
   return (
-    <figure className="border-border bg-surface my-6 overflow-x-auto rounded-xl border p-4">
+    <figure
+      ref={figureRef}
+      className="border-border bg-surface my-6 overflow-x-auto rounded-xl border p-4"
+    >
       <div
         ref={containerRef}
-        aria-label="Architecture or flow diagram"
         className={`flex min-h-20 justify-center [&_svg]:h-auto [&_svg]:max-w-full ${
           rendered ? "opacity-100" : "opacity-50"
         } transition-opacity`}

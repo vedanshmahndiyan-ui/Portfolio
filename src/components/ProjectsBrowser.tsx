@@ -181,11 +181,16 @@ export function ProjectsBrowser({ projects }: ProjectsBrowserProps) {
       </div>
 
       {filteredProjects.length > 0 ? (
-        <div className="grid gap-4 sm:grid-cols-2">
-          {filteredProjects.map((meta) => (
-            <ProjectCard key={meta.slug} meta={meta} />
-          ))}
-        </div>
+        <section aria-labelledby="projects-results-heading">
+          <h2 id="projects-results-heading" className="sr-only">
+            Project results
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {filteredProjects.map((meta) => (
+              <ProjectCard key={meta.slug} meta={meta} />
+            ))}
+          </div>
+        </section>
       ) : (
         <div className="border-border bg-surface rounded-xl border border-dashed p-10 text-center">
           <p className="text-ink font-medium">No matching projects found.</p>

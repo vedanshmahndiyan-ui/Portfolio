@@ -15,6 +15,14 @@ export const metadata: Metadata = {
     description:
       "Browse Python, HTML/CSS, and JavaScript builds with domain, language, and status filters.",
     url: "/projects",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Projects",
+    description:
+      "Browse Python, HTML/CSS, and JavaScript builds with domain, language, and status filters.",
+    images: ["/opengraph-image"],
   },
 };
 
