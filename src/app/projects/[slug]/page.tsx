@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar, ExternalLink } from "lucide-react";
 import { Container } from "@/components/Container";
 import {
   DOMAIN_LABELS,
@@ -30,16 +31,40 @@ export async function generateMetadata({
   return {
     title: project.meta.title,
     description: project.meta.summary,
+    alternates: {
+      canonical: `/projects/${project.meta.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      title: project.meta.title,
+      description: project.meta.summary,
+      url: `/projects/${project.meta.slug}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.meta.title,
+      description: project.meta.summary,
+    },
   };
 }
 
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const allProjects = getAllProjects();
+  const currentIndex = allProjects.findIndex(
+    (entry) => entry.meta.slug === slug,
+  );
+  const project = allProjects[currentIndex];
 
   if (!project) {
     notFound();
   }
+
+  const prevProject = currentIndex > 0 ? allProjects[currentIndex - 1] : null;
+  const nextProject =
+    currentIndex < allProjects.length - 1
+      ? allProjects[currentIndex + 1]
+      : null;
 
   const { meta, content } = project;
   const renderedBody = await renderMdxContent(content);
@@ -100,17 +125,19 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             ))}
           </div>
 
-          {meta.links?.github && (
+          {(meta.links?.github || meta.links?.demo || meta.links?.video) && (
             <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href={meta.links.github}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="border-border-strong bg-surface text-ink hover:border-accent hover:text-accent focus-visible:ring-accent inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-              >
-                View Source on GitHub
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </a>
+              {meta.links.github && (
+                <a
+                  href={meta.links.github}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="border-border-strong bg-surface text-ink hover:border-accent hover:text-accent focus-visible:ring-accent inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                >
+                  View Source on GitHub
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
               {meta.links.demo && (
                 <a
                   href={meta.links.demo}
@@ -122,6 +149,31 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
               )}
+              {meta.links.video && (
+                <a
+                  href={meta.links.video}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="border-border bg-surface-raised text-ink hover:border-border-strong focus-visible:ring-accent inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                >
+                  Demo Video
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          )}
+
+          {meta.coverImage && (
+            <div className="border-border bg-canvas relative mt-6 aspect-[16/9] overflow-hidden rounded-xl border">
+              <Image
+                src={meta.coverImage}
+                alt={`${meta.title} cover image`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 960px"
+                unoptimized={meta.coverImage.toLowerCase().endsWith(".gif")}
+                className="object-cover"
+              />
             </div>
           )}
 
@@ -141,6 +193,47 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           {renderedBody}
         </div>
       </article>
+
+      {(prevProject || nextProject) && (
+        <nav
+          aria-label="Project navigation"
+          className="border-border mt-16 grid gap-4 border-t pt-8 sm:grid-cols-2"
+        >
+          {prevProject ? (
+            <Link
+              href={`/projects/${prevProject.meta.slug}`}
+              className="group border-border bg-surface hover:border-border-strong focus-visible:ring-accent flex flex-col items-start rounded-xl border p-5 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            >
+              <span className="text-ink-muted inline-flex items-center gap-1 font-mono text-xs">
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                Previous Project
+              </span>
+              <span className="text-ink group-hover:text-accent mt-2 text-base font-semibold transition-colors">
+                {prevProject.meta.title}
+              </span>
+            </Link>
+          ) : (
+            <div />
+          )}
+
+          {nextProject ? (
+            <Link
+              href={`/projects/${nextProject.meta.slug}`}
+              className="group border-border bg-surface hover:border-border-strong focus-visible:ring-accent flex flex-col items-end rounded-xl border p-5 text-right transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            >
+              <span className="text-ink-muted inline-flex items-center gap-1 font-mono text-xs">
+                Next Project
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              <span className="text-ink group-hover:text-accent mt-2 text-base font-semibold transition-colors">
+                {nextProject.meta.title}
+              </span>
+            </Link>
+          ) : (
+            <div />
+          )}
+        </nav>
+      )}
     </Container>
   );
 }

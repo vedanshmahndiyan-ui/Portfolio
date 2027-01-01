@@ -1,10 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, Compass, Cpu, Terminal } from "lucide-react";
+import { ArrowRight, Compass, Cpu, FolderGit2, Terminal } from "lucide-react";
 import { Container } from "@/components/Container";
 import { MonogramAvatar } from "@/components/MonogramAvatar";
+import { ProjectCard } from "@/components/ProjectCard";
 import { siteConfig } from "@/config/site";
+import { getFeaturedProjects } from "@/lib/content";
 
 export default function HomePage() {
+  const featuredProjects = getFeaturedProjects();
+
   return (
     <Container className="py-16 sm:py-24">
       <section className="flex flex-col items-start gap-6">
@@ -57,26 +61,66 @@ export default function HomePage() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          {siteConfig.focusAreas.map((area) => (
-            <div
-              key={area.id}
-              className="border-border bg-surface hover:border-border-strong rounded-xl border p-5 transition-colors"
-            >
-              <p className="text-accent mb-2 font-mono text-xs">
-                /{area.domainSlug}
-              </p>
-              <h3 className="text-ink text-base font-semibold">{area.title}</h3>
-              <p className="text-ink-muted mt-2 text-sm leading-relaxed">
-                {area.description}
-              </p>
-            </div>
-          ))}
+          {siteConfig.focusAreas.map((area) => {
+            const linksToProjects =
+              area.domainSlug === "web" || area.domainSlug === "cli";
+            const href = linksToProjects
+              ? `/projects?domain=${area.domainSlug}`
+              : "/interests";
+
+            return (
+              <Link
+                key={area.id}
+                href={href}
+                className="group border-border bg-surface hover:border-border-strong focus-visible:ring-accent rounded-xl border p-5 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              >
+                <p className="text-accent mb-2 font-mono text-xs">
+                  /{area.domainSlug}
+                </p>
+                <h3 className="text-ink group-hover:text-accent text-base font-semibold transition-colors">
+                  {area.title}
+                </h3>
+                <p className="text-ink-muted mt-2 text-sm leading-relaxed">
+                  {area.description}
+                </p>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
+      {featuredProjects.length > 0 && (
+        <section aria-labelledby="featured-projects-heading" className="mt-20">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <FolderGit2 className="text-accent h-4 w-4" aria-hidden="true" />
+              <h2
+                id="featured-projects-heading"
+                className="text-ink text-xl font-semibold tracking-tight"
+              >
+                Featured Projects
+              </h2>
+            </div>
+            <Link
+              href="/projects"
+              className="text-ink-muted hover:text-accent focus-visible:ring-accent inline-flex items-center gap-1 rounded-md text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            >
+              View all projects
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {featuredProjects.map(({ meta }) => (
+              <ProjectCard key={meta.slug} meta={meta} />
+            ))}
+          </div>
+        </section>
+      )}
+
       <section
         aria-labelledby="currently-learning-heading"
-        className="border-border bg-surface mt-12 rounded-xl border p-6"
+        className="border-border bg-surface mt-16 rounded-xl border p-6"
       >
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div className="max-w-xl space-y-1.5">

@@ -1,16 +1,25 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { Suspense } from "react";
 import { Container } from "@/components/Container";
-import { DOMAIN_LABELS, getAllProjects, STATUS_LABELS } from "@/lib/content";
+import { ProjectsBrowser } from "@/components/ProjectsBrowser";
+import { getAllProjects } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Software and hardware builds, experiments, and case studies.",
+  description:
+    "Browse Python, HTML/CSS, and JavaScript builds with domain, language, and status filters.",
+  alternates: { canonical: "/projects" },
+  openGraph: {
+    type: "website",
+    title: "Projects",
+    description:
+      "Browse Python, HTML/CSS, and JavaScript builds with domain, language, and status filters.",
+    url: "/projects",
+  },
 };
 
 export default function ProjectsPage() {
-  const projects = getAllProjects();
+  const projectMetas = getAllProjects().map((entry) => entry.meta);
 
   return (
     <Container className="py-16">
@@ -20,54 +29,20 @@ export default function ProjectsPage() {
           Projects
         </h1>
         <p className="text-ink-muted text-base leading-relaxed">
-          Validated MDX case studies generated at build time. Interactive
-          domain, language, and status filters arrive in Phase 3.
+          Filter builds by domain, language, status, or keyword. Active filters
+          sync to the URL so you can bookmark or share specific views.
         </p>
       </div>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
-        {projects.map(({ meta }) => (
-          <Link
-            key={meta.slug}
-            href={`/projects/${meta.slug}`}
-            className="group border-border bg-surface hover:border-border-strong focus-visible:ring-accent flex flex-col justify-between rounded-xl border p-6 transition-colors focus-visible:ring-2 focus-visible:outline-none"
-          >
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                <span className="text-accent">
-                  {meta.domains.map((d) => DOMAIN_LABELS[d]).join(" · ")}
-                </span>
-                <span className="border-border bg-surface-raised text-ink-muted rounded-full border px-2 py-0.5">
-                  {STATUS_LABELS[meta.status]}
-                </span>
-              </div>
-              <h2 className="text-ink group-hover:text-accent mt-3 text-lg font-semibold transition-colors">
-                {meta.title}
-              </h2>
-              <p className="text-ink-muted mt-2 text-sm leading-relaxed">
-                {meta.summary}
-              </p>
-            </div>
-
-            <div className="mt-5 flex items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-1.5">
-                {meta.languages.map((lang) => (
-                  <span
-                    key={lang}
-                    className="border-border bg-canvas text-ink-muted rounded-md border px-2 py-0.5 font-mono text-[11px]"
-                  >
-                    {lang}
-                  </span>
-                ))}
-              </div>
-              <ArrowRight
-                className="text-ink-muted group-hover:text-accent h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </div>
-          </Link>
-        ))}
-      </div>
+      <Suspense
+        fallback={
+          <div className="border-border bg-surface text-ink-muted mt-10 rounded-xl border p-8 font-mono text-xs">
+            Loading projects...
+          </div>
+        }
+      >
+        <ProjectsBrowser projects={projectMetas} />
+      </Suspense>
     </Container>
   );
 }

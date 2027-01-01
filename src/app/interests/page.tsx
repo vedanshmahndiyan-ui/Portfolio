@@ -1,13 +1,42 @@
 import type { Metadata } from "next";
-import { Calendar } from "lucide-react";
+import { Compass } from "lucide-react";
 import { Container } from "@/components/Container";
-import { getAllLabNotes, TOPIC_LABELS } from "@/lib/content";
+import { LabNotesFilter } from "@/components/LabNotesFilter";
+import { getAllLabNotes } from "@/lib/content";
 import { renderMdxContent } from "@/lib/mdx";
 
 export const metadata: Metadata = {
   title: "Learning Lab",
-  description: "Notes, experiments, and active learning tracks.",
+  description: "Notes, experiments, and upcoming learning tracks.",
+  alternates: { canonical: "/interests" },
+  openGraph: {
+    type: "website",
+    title: "Learning Lab",
+    description: "Notes, experiments, and upcoming learning tracks.",
+    url: "/interests",
+  },
 };
+
+const UPCOMING_TRACKS = [
+  {
+    tag: "SYSTEM DESIGN",
+    title: "How Real-World Systems Fit Together",
+    description:
+      "Planning beginner-friendly architecture breakdowns with Mermaid diagrams—starting with simple client-server flows and APIs.",
+  },
+  {
+    tag: "ELECTRONICS",
+    title: "First Microcontroller & Sensor Build",
+    description:
+      "No hardware projects shipped yet. This track will hold circuit diagrams, bills of materials, and firmware notes once built.",
+  },
+  {
+    tag: "MOBILE & AI / ML",
+    title: "Exploring Mobile Apps & Applied Python ML",
+    description:
+      "Future experiments building beyond vanilla web apps and Python CLI scripts, documented honestly as I learn.",
+  },
+];
 
 export default async function InterestsPage() {
   const notes = getAllLabNotes();
@@ -27,50 +56,41 @@ export default async function InterestsPage() {
         </h1>
         <p className="text-ink-muted text-base leading-relaxed">
           Short engineering notes, comparisons, and lessons documented as I
-          build and explore.
+          build—kept clearly separate from planned tracks I haven&apos;t built
+          yet.
         </p>
       </div>
 
-      <div className="mt-10 space-y-8">
-        {renderedNotes.map(({ meta, body }) => (
-          <article
-            key={meta.slug}
-            className="border-border bg-surface rounded-xl border p-6 sm:p-8"
-          >
-            <header className="border-border border-b pb-5">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                <span className="border-accent/40 bg-accent-soft text-accent rounded-full border px-2.5 py-0.5">
-                  {TOPIC_LABELS[meta.topic]}
-                </span>
-                <span className="text-ink-muted inline-flex items-center gap-1">
-                  <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                  {meta.date}
-                </span>
-              </div>
-              <h2 className="text-ink mt-3 text-2xl font-bold tracking-tight">
-                {meta.title}
-              </h2>
-              <p className="text-ink-muted mt-2 text-sm leading-relaxed">
-                {meta.summary}
-              </p>
-              {meta.tags.length > 0 && (
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {meta.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="border-border bg-canvas text-ink-muted rounded-md border px-2 py-0.5 font-mono text-[11px]"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </header>
+      <LabNotesFilter notes={renderedNotes} />
 
-            <div className="prose prose-blueprint mt-6 max-w-none">{body}</div>
-          </article>
-        ))}
-      </div>
+      <section aria-labelledby="upcoming-tracks-heading" className="mt-16">
+        <div className="mb-6 flex items-center gap-2">
+          <Compass className="text-accent h-4 w-4" aria-hidden="true" />
+          <h2
+            id="upcoming-tracks-heading"
+            className="text-ink text-xl font-semibold tracking-tight"
+          >
+            Upcoming Tracks (Planned)
+          </h2>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {UPCOMING_TRACKS.map((track) => (
+            <div
+              key={track.tag}
+              className="border-border bg-surface rounded-xl border border-dashed p-5"
+            >
+              <p className="text-accent font-mono text-[11px]">{track.tag}</p>
+              <h3 className="text-ink mt-2 text-base font-semibold">
+                {track.title}
+              </h3>
+              <p className="text-ink-muted mt-2 text-sm leading-relaxed">
+                {track.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
     </Container>
   );
 }

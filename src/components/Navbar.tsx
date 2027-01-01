@@ -4,12 +4,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { CommandPalette, type CommandItem } from "@/components/CommandPalette";
 import { Container } from "@/components/Container";
 import { MonogramAvatar } from "@/components/MonogramAvatar";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { siteConfig } from "@/config/site";
 
-export function Navbar() {
+interface NavbarProps {
+  searchItems: CommandItem[];
+}
+
+export function Navbar({ searchItems }: NavbarProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -25,7 +30,7 @@ export function Navbar() {
   }, [menuOpen]);
 
   return (
-    <header className="border-border bg-canvas/85 sticky top-0 z-40 border-b backdrop-blur-md">
+    <header className="border-border bg-canvas/85 sticky top-0 z-40 border-b backdrop-blur-md print:hidden">
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
@@ -71,6 +76,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <CommandPalette items={searchItems} />
           {siteConfig.theme.enableToggle && <ThemeToggle />}
           <button
             type="button"

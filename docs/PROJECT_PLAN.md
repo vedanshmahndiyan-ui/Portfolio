@@ -52,21 +52,21 @@ This plan breaks the implementation into **6 structured phases**, designed so th
 ## Phase 3: Core Pages & Interactive Project Filtering
 **Goal:** Implement the complete user-facing experience across all primary routes.
 
-- [ ] **Home (`/`):**
+- [x] **Home (`/`):**
   - Hero section communicating who he is (10th-standard builder in India) and what he works on.
-  - Focus Areas grid (`Electronics`, `AI / ML`, `System Design`, `Web & Mobile`).
-  - Featured Projects section (top 3–4 builds) + "Currently Learning" callout (iOS development).
-- [ ] **Projects Hub (`/projects`):**
-  - Interactive filter bar by **Domain**, **Language** (`Python`, `JS/TS`, etc.), and **Status** (`Shipped`, `Prototype`, `Learning`).
-  - URL query-param sync (`?domain=ai-ml`) so filtered views are shareable.
-- [ ] **Project Case Study (`/projects/[slug]`):**
-  - Metadata header (role/date/status/stack badges/GitHub & demo buttons).
-  - Structured body: Problem -> Architecture/Circuit -> Implementation -> Challenges & Learnings.
+  - Focus Areas grid (`Web Development`, `Python & CLI Projects`, `System Design (Exploring)`, `Electronics, AI/ML & Mobile (Up Next)`).
+  - Featured Projects section + "Currently Learning" callout.
+- [x] **Projects Hub (`/projects`):**
+  - Interactive filter bar by **Domain**, **Language** (`Python`, `HTML`, `CSS`, `JavaScript`, etc.), **Status**, and search keyword.
+  - URL query-param sync (`?domain=web&lang=JavaScript`) so filtered views are shareable.
+- [x] **Project Case Study (`/projects/[slug]`):**
+  - Metadata header (date/status/stack badges/GitHub & demo buttons).
+  - Structured body: Problem -> Architecture/Flow -> Implementation -> Challenges & Learnings.
   - Next/Previous project navigation.
-- [ ] **Interests & Learning Lab (`/interests`):**
-  - Curated notes on System Design topics, Electronics experiments, and an iOS Learning Tracker.
-- [ ] **About & Contact (`/about`):**
-  - Story/background, categorized skills (`Core`, `Building With`, `Learning`), and safe contact links/form.
+- [x] **Interests & Learning Lab (`/interests`):**
+  - Curated notes with topic filtering and clearly labeled upcoming (planned) tracks.
+- [x] **About & Contact (`/about`):**
+  - Story/background, categorized skills (`Core`, `Building With`, `Learning`), and safe contact links with copy-email button.
 
 **Exit Criteria:** All routes navigate cleanly, filters work smoothly on desktop and mobile, and all Phase 0 projects are published.
 
@@ -75,10 +75,10 @@ This plan breaks the implementation into **6 structured phases**, designed so th
 ## Phase 4: Technical Polish, Media & Showcases
 **Goal:** Elevate the engineering craft so the site itself reflects his technical ability.
 
-- [ ] Optimize all images/GIFs (`next/image`, responsive sizes, clean aspect ratios) and strip EXIF metadata from any hardware/desk photos.
-- [ ] Add interactive polish: keyboard shortcuts or command-palette search (optional `Cmd+K` for projects/notes), copy-to-clipboard on code snippets, and smooth reduced-motion-safe transitions.
-- [ ] Configure SEO & Social Sharing: dynamic Open Graph (`og:image`) metadata per project, `sitemap.xml`, `robots.txt`, and clean page titles.
-- [ ] Add a clean, print/share-friendly **Project Summary / Resume-style View** (helpful for hackathons, science fairs, or summer programs).
+- [x] Optimize all images/GIFs (`next/image`, responsive sizes, clean aspect ratios) and strip EXIF metadata from any hardware/desk photos. *(Pipeline ready: `next/image` wired in `ProjectCard`, project case studies, and MDX with AVIF/WebP + GIF passthrough, build-time `coverImage` check, and `npm run images:check` / `npm run images:strip` in `scripts/strip-exif.mjs`. `public/images/` currently has no photos yet — run `npm run images:strip` whenever adding real media.)*
+- [x] Add interactive polish: keyboard shortcuts or command-palette search (optional `Cmd+K` for projects/notes), copy-to-clipboard on code snippets, and smooth reduced-motion-safe transitions.
+- [x] Configure SEO & Social Sharing: dynamic Open Graph (`og:image`) metadata per project, `sitemap.xml`, `robots.txt`, and clean page titles.
+- [x] Add a clean, print/share-friendly **Project Summary / Resume-style View** (helpful for hackathons, science fairs, or summer programs).
 
 **Exit Criteria:** Rich link previews work on WhatsApp/LinkedIn/X/Discord, media loads fast, and case studies read clearly.
 

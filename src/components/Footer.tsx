@@ -19,7 +19,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-border bg-canvas mt-auto border-t">
+    <footer className="border-border bg-canvas mt-auto border-t print:hidden">
       <Container className="flex flex-col items-start justify-between gap-4 py-8 sm:flex-row sm:items-center">
         <div className="text-ink-muted flex flex-col gap-1 text-sm">
           <p className="text-ink font-medium">{siteConfig.name}</p>

@@ -11,10 +11,13 @@ Place project screenshots, circuit photos, and Learning Lab visuals here before 
 
 1. **Strip all EXIF/GPS metadata** before adding any camera/phone photo (especially hardware/desk photos):
    ```bash
-   # Using exiftool (recommended)
-   exiftool -all= -overwrite_original public/images/projects/*.jpg public/images/projects/*.png
+   # Check all files under public/images/ for embedded EXIF/IPTC/XMP metadata
+   npm run images:check
 
-   # Or using ImageMagick / mogrify while converting to WebP
+   # Strip embedded metadata automatically (uses exiftool if installed, else ImageMagick mogrify)
+   npm run images:strip
+
+   # Or convert a JPG photo to WebP while stripping metadata
    mogrify -strip -format webp public/images/projects/*.jpg
    ```
 2. **Check photo backgrounds:** Ensure no school IDs, notebooks with personal info, home details, or faces appear in hardware/desk shots.
