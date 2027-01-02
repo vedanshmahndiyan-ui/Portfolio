@@ -83,7 +83,7 @@ export const siteConfig: SiteConfig = {
   description:
     "10th-standard student in India building projects in Python, HTML, CSS, and JavaScript while learning more about web apps, system design, and future hardware/mobile tracks.",
   locationLabel: "India",
-  url: "https://example.vercel.app",
+  url: "YOUR_REAL_URL",
   theme: {
     preset: "engineering-blueprint",
     defaultMode: "dark",
